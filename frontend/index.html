@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Зоомагазин</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      import { createApp, h } from 'vue'
+      import { createRouter, createWebHistory, RouterView } from 'vue-router'
+      import App, { routes, checkAccess } from '/src/App.vue'
+
+      const router = createRouter({
+        history: createWebHistory(),
+        routes: routes.map((route) => route.redirect ? route : { ...route, component: App }),
+      })
+      router.beforeEach(checkAccess)
+      createApp({
+        render: () => h(RouterView, { key: router.currentRoute.value.fullPath }),
+      }).use(router).mount('#app')
+    </script>
+  </body>
+</html>

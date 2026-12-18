@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+db.sqlite3*
+.env
+schema.yml
+staticfiles/
+node_modules/
+frontend/dist/
+frontend/.pnpm-store/
